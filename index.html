@@ -3,83 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
-<title>013FAMILY | -13 ALBUM</title>
+<meta name="theme-color" content="#0a0a0a">
+<title>013 | Official</title>
 <style>
-:root{--red:#d71920;--bg:#090909;--panel:#141414;--muted:#aaa;--line:#292929}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Tahoma,Arial,sans-serif;line-height:1.8}
-a{color:inherit;text-decoration:none}.wrap{width:min(1100px,92%);margin:auto}
-header{padding:22px 0;border-bottom:1px solid var(--line);position:relative}
-nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand span{color:var(--red)}
-nav a:not(.brand){color:#ccc;font-size:14px;margin-right:18px}
-.hero{min-height:78vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:80px 0}
-.hero:before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(215,25,32,.22),transparent 68%);top:5%;left:50%;transform:translateX(-50%);pointer-events:none}
-.kicker{color:var(--red);font-size:13px;letter-spacing:4px;font-weight:bold}
-h1{font-size:clamp(58px,12vw,128px);line-height:1;margin:18px 0 12px;font-weight:1000;letter-spacing:-5px}
-h1 em{font-style:normal;color:var(--red)}
-.subtitle{font-size:clamp(17px,3vw,23px);color:#ddd;margin:0 auto 28px}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 27px;border:1px solid var(--red);font-weight:bold;transition:.2s}
-.btn.primary{background:var(--red);color:white}.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
-section{padding:70px 0;border-top:1px solid var(--line)}
-.section-title{font-size:30px;margin:0 0 10px}.section-title span{color:var(--red)}
-.intro{color:var(--muted);max-width:650px}
-.album-card{margin-top:28px;padding:34px;border:1px solid #333;background:linear-gradient(135deg,#171717,#0c0c0c);position:relative;overflow:hidden}
-.album-card:after{content:"-13";position:absolute;left:20px;bottom:-55px;font-size:190px;font-weight:1000;color:rgba(215,25,32,.09);direction:ltr;pointer-events:none}
-.album-name{font-size:clamp(42px,8vw,76px);font-weight:1000;line-height:1.1;color:#fff;direction:ltr;text-align:right}
-.album-name span{color:var(--red)}
-.album-note{color:#bbb;max-width:520px}
-.tracklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}
-.track{padding:12px 15px;background:#111;border:1px solid #282828;color:#eee;font-size:14px}
-.track b{color:var(--red);margin-left:10px}
-.support{background:linear-gradient(180deg,#0a0a0a,#16090a)}
-.support-box{border:1px solid #482023;padding:35px;background:linear-gradient(120deg,rgba(215,25,32,.12),#111 60%);text-align:center}
-.support-box h2{font-size:32px;margin:0 0 8px}.support-box p{color:#ccc;margin:0 auto 22px;max-width:600px}
-footer{padding:28px 0;color:#777;text-align:center;font-size:13px}
-@media(max-width:650px){nav{align-items:flex-start;flex-direction:column}nav a:not(.brand){margin:0 0 0 14px}.tracklist{grid-template-columns:1fr}.hero{min-height:68vh}h1{letter-spacing:-2px}.album-card{padding:24px}}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#090909;--panel:#121212;--red:#e32636;--muted:#aaa;--line:#292929}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f5f5f5;font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#090909eF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-size:32px;font-weight:900;letter-spacing:2px;color:#fff}.brand span{color:var(--red)}
+nav{display:flex;gap:22px;align-items:center;font-size:14px;color:#ddd}nav a:hover{color:var(--red)}
+.menu{display:none;background:none;color:white;border:1px solid var(--line);padding:8px 12px;border-radius:8px}
+.hero{min-height:570px;display:grid;align-items:center;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 18% 45%,#67121b66,transparent 42%),linear-gradient(115deg,#111,#080808 65%)}
+.hero:after{content:"013";position:absolute;left:-25px;bottom:-130px;font-size:clamp(220px,42vw,520px);font-weight:900;line-height:1;color:#ffffff08;letter-spacing:-25px;pointer-events:none}
+.hero-inner{position:relative;z-index:1;padding:90px 0}.eyebrow{color:var(--red);font-weight:800;letter-spacing:4px;font-size:13px}
+h1{font-size:clamp(58px,11vw,120px);line-height:1;margin:18px 0;font-weight:900;letter-spacing:3px}h1 span{color:var(--red)}
+.hero p{max-width:540px;color:#ccc;font-size:17px;margin:24px 0 30px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:4px;background:var(--red);font-weight:800;border:1px solid var(--red);transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.btn.outline{background:transparent;border-color:#555}
+section{padding:82px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:30px}.kicker{color:var(--red);font-size:12px;font-weight:800;letter-spacing:3px}.section-head h2{font-size:34px;margin:4px 0 0}.section-head p{color:var(--muted);margin:0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.tile{background:var(--panel);border:1px solid var(--line);min-height:190px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.tile:hover{border-color:var(--red);transform:translateY(-3px)}.tile .num{font-size:12px;color:var(--red);font-weight:800}.tile h3{font-size:22px;margin:12px 0 0}.tile p{font-size:13px;color:var(--muted);margin:3px 0 0}
+.album{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center}.cover{aspect-ratio:1/1;background:radial-gradient(circle at 60% 35%,#a51e2c,#1a090c 48%,#050505 78%);border:1px solid #4b171d;display:grid;place-items:center;position:relative;overflow:hidden}.cover:before{content:"";position:absolute;width:70%;height:70%;border:1px solid #ffffff33;transform:rotate(45deg)}.cover strong{font-size:clamp(65px,12vw,130px);letter-spacing:-8px;z-index:1}.cover small{position:absolute;bottom:18px;letter-spacing:5px;color:#ddd}
+.tracklist{list-style:none;padding:0;margin:20px 0}.tracklist li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:14px}.tracklist li span:last-child{color:#888;font-size:12px}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{background:var(--panel);border:1px solid var(--line);overflow:hidden}.product-art{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(145deg,#242424,#101010);font-size:52px;color:var(--red)}.product-info{padding:16px}.product-info h3{margin:0 0 4px;font-size:18px}.product-info p{margin:0 0 14px;color:var(--muted);font-size:13px}.product-info .btn{width:100%;font-size:13px;padding:9px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.news{background:var(--panel);padding:22px;border:1px solid var(--line)}.news time{color:var(--red);font-size:12px}.news h3{margin:10px 0}.news p{color:var(--muted);font-size:13px;margin:0}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.about-mark{font-size:clamp(90px,20vw,220px);font-weight:900;line-height:1;color:#ffffff0c;text-align:center}.about p{color:#bbb}
+.contact{background:linear-gradient(120deg,#26090d,#101010 70%);padding:34px;border:1px solid #4a171d;display:flex;align-items:center;justify-content:space-between;gap:24px}
+footer{padding:30px 0;color:#888;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){.grid,.product-grid{grid-template-columns:repeat(2,1fr)}.album,.about{grid-template-columns:1fr}.cover{max-width:430px;width:100%;margin:auto}.news-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.nav{height:66px}.menu{display:block}nav{display:none;position:absolute;top:66px;right:0;left:0;background:#0b0b0b;padding:18px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}nav.open{display:flex}.hero{min-height:520px}.hero-inner{padding:70px 0}.section-head{display:block}.section-head p{margin-top:8px}.grid,.product-grid,.news-grid{grid-template-columns:1fr 1fr}.tile{min-height:160px;padding:16px}.contact{display:block}.contact .btn{margin-top:15px}.tracklist li{font-size:12px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-<a class="brand" href="#">013<span>FAMILY</span></a>
-<div><a href="#album">آلبوم</a><a href="#support">حمایت</a></div>
+<header><div class="wrap nav"><a class="brand" href="#home">013<span>.</span></a><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">منو ☰</button><nav>
+<a href="#music">موزیک</a><a href="#shop">فروشگاه</a><a href="#news">اخبار</a><a href="#about">درباره ما</a><a href="#contact">ارتباط</a>
 </nav></div></header>
 <main>
-<section class="hero" style="border:0">
-<div class="wrap">
-<div class="kicker">INDEPENDENT MUSIC • GILAN</div>
-<h1>013<em>FAMILY</em></h1>
-<p class="subtitle">صدای مستقل، از شمال؛ خانواده‌ای برای موسیقی.</p>
-<div class="actions"><a class="btn primary" href="#album">معرفی آلبوم -13</a><a class="btn" href="#support">حمایت از پروژه</a></div>
-</div></section>
-<section id="album"><div class="wrap">
-<div class="kicker">THE PROJECT</div><h2 class="section-title">معرفی <span>آلبوم</span></h2>
-<div class="album-card">
-<div class="album-name">-13 <span>ALBUM</span></div>
-<p class="album-note">پروژه‌ای مستقل از 013FAMILY. برای انتشار آلبوم و حمایت از ادامه مسیر، همراه ما باشید.</p>
-<div class="tracklist">
-<div class="track"><b>01</b> KHOON — IWAR &amp; FARYAD</div>
-<div class="track"><b>02</b> LALAYI — SHAHMIR</div>
-<div class="track"><b>03</b> CHAND SHABE — POUYA ZzZ</div>
-<div class="track"><b>04</b> NO SIGNAL — ALI LUPIN</div>
-<div class="track"><b>05</b> DEAD — IWAR</div>
-<div class="track"><b>06</b> ZANG — SHAHMIR</div>
-<div class="track"><b>07</b> TABOOT — SHAHMIR</div>
-<div class="track"><b>08</b> DOROOGHE — FARYAD</div>
-<div class="track"><b>09</b> TARIKI — IWAR</div>
-<div class="track"><b>10</b> FREAKY — LIL EYYP</div>
-<div class="track"><b>11</b> JADOOGAR — SHAHMIR</div>
-<div class="track"><b>12</b> BADE TO — NIGGASA</div>
-<div class="track"><b>13</b> _ 13 — ARMIN ROBBER</div>
-</div></div></div></section>
-<section id="support" class="support"><div class="wrap"><div class="support-box">
-<div class="kicker">SUPPORT INDEPENDENT MUSIC</div>
-<h2>حامی <span style="color:var(--red)">013FAMILY</span> باش</h2>
-<p>با مبلغ دلخواهت به انتشار و ادامه مسیر آلبوم -13 کمک کن. هر میزان حمایت، برای مستقل ماندن این پروژه ارزشمند است.</p>
-<a class="btn primary" href="https://donofa.com/O13" target="_blank" rel="noopener">حمایت مالی از آلبوم</a>
+<div class="hero" id="home"><div class="wrap hero-inner"><div class="eyebrow">OFFICIAL WEBSITE</div><h1>ZERO<span>13</span></h1><p>خانه رسمی 013؛ موسیقی، خبرهای تازه و مرچ اختصاصی. وارد دنیای ما شو.</p><div class="actions"><a class="btn" href="#music">شنیدن آلبوم</a><a class="btn outline" href="#shop">ورود به فروشگاه</a><a class="btn outline" href="#support">حمایت از 013</a></div></div></div>
+<section id="music"><div class="wrap"><div class="section-head"><div><div class="kicker">MUSIC / RELEASES</div><h2>موزیک و آلبوم‌ها</h2></div><p>انتشارها و پروژه‌های 013</p></div>
+<div class="album"><div class="cover"><strong>-13</strong><small>013 FAMILY</small></div><div><div class="kicker">FEATURED ALBUM</div><h2 style="font-size:36px;margin:4px 0">-13 ALBUM</h2><p style="color:#aaa">آلبوم -13 — لیست قطعه‌ها</p><ol class="tracklist">
+<li><span>KHOON — IWAR & FARYAD</span><span>01</span></li><li><span>LALAYI — SHAHMIR</span><span>02</span></li><li><span>CHAND SHABE — POUYA ZzZ</span><span>03</span></li><li><span>NO SIGNAL — ALI LUPIN</span><span>04</span></li><li><span>DEAD — IWAR</span><span>05</span></li><li><span>ZANG — SHAHMIR</span><span>06</span></li><li><span>TABOOT — SHAHMIR</span><span>07</span></li><li><span>DOROOGHE — FARYAD</span><span>08</span></li><li><span>TARIKI — IWAR</span><span>09</span></li><li><span>FREAKY — LIL EYYP</span><span>10</span></li><li><span>JADOOGAR — SHAHMIR</span><span>11</span></li><li><span>BADE TO — NIGGASA</span><span>12</span></li><li><span>_ 13 — ARMIN ROBBER</span><span>13</span></li>
+</ol><div class="actions"><a class="btn outline" href="#contact">لینک‌های پخش به‌زودی</a><a class="btn" href="#support">حمایت از آلبوم</a></div></div></div></div></section>
+<section id="shop"><div class="wrap"><div class="section-head"><div><div class="kicker">013 MERCH</div><h2>فروشگاه</h2></div><p>مرچ رسمی 013</p></div><div class="product-grid">
+<div class="product"><div class="product-art">▰</div><div class="product-info"><h3>تی‌شرت 013</h3><p>طرح اختصاصی | سایزبندی متنوع</p><a class="btn" href="#contact">سفارش محصول</a></div></div>
+<div class="product"><div class="product-art">☕</div><div class="product-info"><h3>لیوان 013</h3><p>چاپ اختصاصی روی لیوان</p><a class="btn" href="#contact">سفارش محصول</a></div></div>
+<div class="product"><div class="product-art">✦</div><div class="product-info"><h3>استیکر 013</h3><p>برچسب‌های اختصاصی</p><a class="btn" href="#contact">سفارش محصول</a></div></div>
+<div class="product"><div class="product-art">◩</div><div class="product-info"><h3>هودی 013</h3><p>استایل خیابانی | سایزبندی متنوع</p><a class="btn" href="#contact">سفارش محصول</a></div></div>
+</div><p style="color:#888;font-size:12px;margin-top:18px">عکس واقعی محصولات، قیمت‌ها، رنگ‌ها و سایزبندی پس از دریافت اطلاعات شما جایگزین می‌شوند.</p></div></section>
+<section id="news"><div class="wrap"><div class="section-head"><div><div class="kicker">LATEST UPDATES</div><h2>اخبار و اطلاعیه‌ها</h2></div><p>تازه‌ترین اتفاقات 013</p></div><div class="news-grid">
+<article class="news"><time>NEWS / 01</time><h3>خبرهای جدید در راه است</h3><p>اطلاعیه انتشار موزیک‌ها و ویدیوهای جدید اینجا قرار می‌گیرد.</p></article>
+<article class="news"><time>RELEASE / 02</time><h3>انتشارهای تازه</h3><p>از جدیدترین ترک‌ها و پروژه‌های 013 باخبر شو.</p></article>
+<article class="news"><time>MERCH / 03</time><h3>محصولات فروشگاه</h3><p>محصولات و طرح‌های تازه مرچ 013 به‌زودی معرفی می‌شوند.</p></article>
 </div></div></section>
+<section id="about"><div class="wrap about"><div><div class="kicker">WHO WE ARE</div><h2 style="font-size:36px;margin:6px 0">درباره 013</h2><p>013 یک خانه برای موسیقی، خلاقیت و فرهنگ خیابانی است. این بخش برای معرفی گروه، اعضا، مسیر فعالیت و همکاری‌ها آماده شده است.</p><a class="btn outline" href="#contact">ارتباط با ما</a></div><div class="about-mark">013</div></div></section>
+<section id="support"><div class="wrap"><div class="contact"><div><div class="kicker">SUPPORT 013</div><h2 style="margin:5px 0">حمایت از 013</h2><p style="margin:0;color:#bbb">برای حمایت از آلبوم و ادامه مسیر 013، لینک حمایت مالی به‌زودی در همین بخش قرار می‌گیرد.</p></div><span class="btn outline" aria-disabled="true">لینک حمایت به‌زودی</span></div></div></section>
+<section id="contact"><div class="wrap"><div class="contact"><div><div class="kicker">GET IN TOUCH</div><h2 style="margin:5px 0">برای سفارش و همکاری</h2><p style="margin:0;color:#bbb">راه‌های ارتباطی تلگرام و واتساپ پس از دریافت آیدی و شماره فعال می‌شوند.</p></div><a class="btn" href="mailto:contact@example.com?subject=013%20Website">تماس با 013</a></div></div></section>
 </main>
-<footer><div class="wrap">© 013FAMILY — -13 ALBUM</div></footer>
+<footer><div class="wrap foot"><span>© 013 — All Rights Reserved</span><span>OFFICIAL 013 WEBSITE</span></div></footer>
 </body></html>
