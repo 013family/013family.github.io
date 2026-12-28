@@ -319,7 +319,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <button class="btn" type="submit">ساخت پیش‌فاکتور</button>
     </form>
     <div id="013-cart-invoice"></div>
-    <p id="013-cart-note">فعلاً سبد خرید در همین مرورگر ذخیره می‌شود. ارسال سفارش به تلگرام را در مرحله بعد وصل می‌کنیم؛ این پیش‌فاکتور هنوز برای مدیر فروشگاه ارسال نمی‌شود.</p>
+    <p id="013-cart-note">سبد خرید در همین مرورگر ذخیره می‌شود. پس از ساخت پیش‌فاکتور، سفارش برای مدیر فروشگاه در تلگرام ارسال می‌شود.</p>
   </div>
 </div>
 <script>
@@ -389,11 +389,50 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     if(b.dataset.del!==undefined)cart.splice(+b.dataset.del,1);
     save();render();
   });
-  $('#013-cart-form').addEventListener('submit',e=>{
-    e.preventDefault();if(!cart.length){alert('سبد خرید خالی است.');return;}
-    const f=new FormData(e.currentTarget);const lines=cart.map(x=>`• ${x.name}${x.size?' / '+x.size:''} × ${x.qty} = ${money(x.price*x.qty)}`);
-    const invoice=`پیش‌فاکتور 013FAMILY\nنام: ${f.get('customer')}\nتلفن: ${f.get('phone')}\nآدرس: ${f.get('address')}\n\n${lines.join('\n')}\n\nجمع کل: ${money(total())}\n\nاین پیش‌فاکتور است و سفارش هنوز برای فروشگاه ارسال نشده است.`;
-    const box=$('#013-cart-invoice');box.textContent=invoice;box.style.display='block';
+  const ORDER_WORKER_URL='https://weathered-bush-7392.dragoncompany130.workers.dev/';
+
+  $('#013-cart-form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!cart.length){alert('سبد خرید خالی است.');return;}
+    const form=e.currentTarget;
+    if(!form.reportValidity())return;
+    const f=new FormData(form);
+    const lines=cart.map(x=>`• ${x.name}${x.size?' / '+x.size:''} × ${x.qty} = ${money(x.price*x.qty)}`);
+    const invoice=`پیش‌فاکتور 013FAMILY\\nنام: ${f.get('customer')}\\nتلفن: ${f.get('phone')}\\nآدرس: ${f.get('address')}\\n\\n${lines.join('\\n')}\\n\\nجمع کل: ${money(total())}`;
+    const box=$('#013-cart-invoice');
+    const note=$('#013-cart-note');
+    const submitButton=form.querySelector('button[type="submit"]');
+    const originalButtonText=submitButton.textContent;
+    box.textContent=invoice;
+    box.style.display='block';
+    submitButton.disabled=true;
+    submitButton.textContent='در حال ارسال سفارش...';
+    note.textContent='در حال ارسال سفارش به تلگرام...';
+    try{
+      const response=await fetch(ORDER_WORKER_URL,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          name:f.get('customer'),
+          phone:f.get('phone'),
+          address:f.get('address'),
+          items:cart.map(x=>({name:x.name,size:x.size||'',quantity:x.qty,price:money(x.price)})),
+          total:money(total()),
+          note:''
+        })
+      });
+      const result=await response.json();
+      if(!response.ok||!result.success)throw new Error('ارسال سفارش ناموفق بود');
+      box.textContent=invoice+'\\n\\n✓ سفارش با موفقیت به تلگرام فروشگاه ارسال شد.';
+      note.textContent='سفارش شما با موفقیت برای مدیر فروشگاه ارسال شد.';
+    }catch(error){
+      box.textContent=invoice+'\\n\\nارسال به تلگرام انجام نشد. لطفاً دوباره تلاش کنید.';
+      note.textContent='ارسال سفارش ناموفق بود؛ اطلاعات سبد خرید شما حذف نشده است.';
+      alert('ارسال سفارش به تلگرام انجام نشد. اتصال اینترنت و تنظیمات Worker را بررسی کنید و دوباره تلاش کنید.');
+    }finally{
+      submitButton.disabled=false;
+      submitButton.textContent=originalButtonText;
+    }
   });
   render();
 })();
