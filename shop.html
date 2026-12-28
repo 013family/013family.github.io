@@ -116,15 +116,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 .shop-intro{padding:54px 0 18px}.shop-intro .kicker{color:var(--red)}.shop-intro h1{font-size:clamp(38px,7vw,68px);margin:8px 0}.shop-intro p{color:#aaa;margin:0}.shop-page{padding-top:25px}.shop-page .section-head{margin-bottom:26px}
 
-#013-orders-open{font-family:inherit;cursor:pointer;padding:9px 12px;font-size:13px;border-radius:4px;background:transparent;color:#fff;border:1px solid #555;font-weight:800}
-#013-orders-layer{position:fixed;inset:0;z-index:1100;background:#000c;display:none;align-items:center;justify-content:center;padding:16px}
-#013-orders-layer.open{display:flex}
-#013-orders-panel{width:min(650px,100%);max-height:88vh;overflow:auto;background:#111;border:1px solid #57202a;border-radius:8px;padding:22px;box-shadow:0 20px 70px #000b}
-#013-orders-panel h2{margin:0 0 14px;font-size:24px}
+[id="013-orders-open"]{font-family:inherit;cursor:pointer;padding:9px 12px;font-size:13px;border-radius:4px;background:transparent;color:#fff;border:1px solid #555;font-weight:800}
+[id="013-orders-layer"]{position:fixed;inset:0;z-index:1100;background:#000c;display:none;align-items:center;justify-content:center;padding:16px}
+[id="013-orders-layer"].open{display:flex}
+[id="013-orders-panel"]{width:min(650px,100%);max-height:88vh;overflow:auto;background:#111;border:1px solid #57202a;border-radius:8px;padding:22px;box-shadow:0 20px 70px #000b}
+[id="013-orders-panel"] h2{margin:0 0 14px;font-size:24px}
 .013-order-card{border:1px solid #383838;border-right:3px solid #a51e2c;background:#171717;padding:14px;margin:12px 0;border-radius:5px}
 .013-order-card small{color:#aaa}.013-order-card p{margin:6px 0;color:#ddd;font-size:13px}
 .013-order-status{display:inline-block;color:#f0c36d;border:1px solid #745b2d;padding:2px 8px;border-radius:20px;font-size:11px}
-@media(max-width:600px){#013-orders-open{font-size:10px;padding:8px 7px}}
+@media(max-width:600px){[id="013-orders-open"]{font-size:10px;padding:8px 7px}}
 </style></head><body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.webp" alt="013FAMILY" style="height:55px;width:auto;display:block;"></a><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">منو ☰</button><nav><a href="index.html">خانه</a><a href="music.html">موسیقی</a><a href="shop.html" style="color:var(--red)">فروشگاه</a><a href="news.html">اخبار</a><a href="about.html">درباره ما</a><a href="contact.html">ارتباط</a></nav><button id="013-orders-open" type="button" onclick="document.getElementById('013-orders-layer').classList.add('open');document.getElementById('013-orders-layer').setAttribute('aria-hidden','false')">سفارشات من</button><button id="013-cart-open" type="button">سبد خرید <span id="013-cart-count">0</span></button></div></header><main><div class="wrap shop-intro"><div class="kicker">013FAMILY / OFFICIAL MERCH</div><h1>فروشگاه <span style="color:var(--red)">013</span></h1><p>مرچ رسمی 013FAMILY؛ محصولات اختصاصی با امکان افزودن به سبد خرید.</p></div><section id="shop" class="shop-page"><div class="wrap"><div class="section-head"><div><div class="kicker">013 MERCH</div><h2>فروشگاه</h2></div><p>مرچ رسمی 013</p></div><div class="product-grid">
 <div class="product featured">
 <div class="product-art">
