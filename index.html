@@ -344,7 +344,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       if(!price){alert('قیمت این محصول خوانده نشد.');return;}
       const key=name+'|'+size;const found=cart.find(x=>x.key===key);
       if(found)found.qty++;else cart.push({key,name,size,price,qty:1,index});
-      save();render();btn.textContent='اضافه شد ✓';setTimeout(()=>btn.textContent='افزودن به سبد',1100);
+      save();render();open();btn.textContent='اضافه شد ✓';setTimeout(()=>btn.textContent='افزودن به سبد',1100);
     });
   });
   itemsBox.addEventListener('click',e=>{
