@@ -115,7 +115,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 
 .shop-intro{padding:54px 0 18px}.shop-intro .kicker{color:var(--red)}.shop-intro h1{font-size:clamp(38px,7vw,68px);margin:8px 0}.shop-intro p{color:#aaa;margin:0}.shop-page{padding-top:25px}.shop-page .section-head{margin-bottom:26px}
-</style></head><body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.webp" alt="013FAMILY" style="height:55px;width:auto;display:block;"></a><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">منو ☰</button><nav><a href="index.html">خانه</a><a href="music.html">موسیقی</a><a href="shop.html" style="color:var(--red)">فروشگاه</a><a href="news.html">اخبار</a><a href="about.html">درباره ما</a><a href="contact.html">ارتباط</a></nav><button id="013-cart-open" type="button">سبد خرید <span id="013-cart-count">0</span></button></div></header><main><div class="wrap shop-intro"><div class="kicker">013FAMILY / OFFICIAL MERCH</div><h1>فروشگاه <span style="color:var(--red)">013</span></h1><p>مرچ رسمی 013FAMILY؛ محصولات اختصاصی با امکان افزودن به سبد خرید.</p></div><section id="shop" class="shop-page"><div class="wrap"><div class="section-head"><div><div class="kicker">013 MERCH</div><h2>فروشگاه</h2></div><p>مرچ رسمی 013</p></div><div class="product-grid">
+
+#013-orders-open{font-family:inherit;cursor:pointer;padding:9px 12px;font-size:13px;border-radius:4px;background:transparent;color:#fff;border:1px solid #555;font-weight:800}
+#013-orders-layer{position:fixed;inset:0;z-index:1100;background:#000c;display:none;align-items:center;justify-content:center;padding:16px}
+#013-orders-layer.open{display:flex}
+#013-orders-panel{width:min(650px,100%);max-height:88vh;overflow:auto;background:#111;border:1px solid #57202a;border-radius:8px;padding:22px;box-shadow:0 20px 70px #000b}
+#013-orders-panel h2{margin:0 0 14px;font-size:24px}
+.013-order-card{border:1px solid #383838;border-right:3px solid #a51e2c;background:#171717;padding:14px;margin:12px 0;border-radius:5px}
+.013-order-card small{color:#aaa}.013-order-card p{margin:6px 0;color:#ddd;font-size:13px}
+.013-order-status{display:inline-block;color:#f0c36d;border:1px solid #745b2d;padding:2px 8px;border-radius:20px;font-size:11px}
+@media(max-width:600px){#013-orders-open{font-size:10px;padding:8px 7px}}
+</style></head><body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="logo.webp" alt="013FAMILY" style="height:55px;width:auto;display:block;"></a><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">منو ☰</button><nav><a href="index.html">خانه</a><a href="music.html">موسیقی</a><a href="shop.html" style="color:var(--red)">فروشگاه</a><a href="news.html">اخبار</a><a href="about.html">درباره ما</a><a href="contact.html">ارتباط</a></nav><button id="013-orders-open" type="button">سفارشات من</button><button id="013-cart-open" type="button">سبد خرید <span id="013-cart-count">0</span></button></div></header><main><div class="wrap shop-intro"><div class="kicker">013FAMILY / OFFICIAL MERCH</div><h1>فروشگاه <span style="color:var(--red)">013</span></h1><p>مرچ رسمی 013FAMILY؛ محصولات اختصاصی با امکان افزودن به سبد خرید.</p></div><section id="shop" class="shop-page"><div class="wrap"><div class="section-head"><div><div class="kicker">013 MERCH</div><h2>فروشگاه</h2></div><p>مرچ رسمی 013</p></div><div class="product-grid">
 <div class="product featured">
 <div class="product-art">
 <img src="013-tshirt.jpg" alt="013 FAMILY T-Shirt" style="width:100%;height:100%;object-fit:cover;">
@@ -305,6 +315,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </div>
 </div><p style="color:#888;font-size:12px;margin-top:18px">عکس واقعی محصولات، قیمت‌ها، رنگ‌ها و سایزبندی پس از دریافت اطلاعات شما جایگزین می‌شوند.</p></div></section>
 </main><footer><div class="wrap foot"><span>© 013 — All Rights Reserved</span><span>013FAMILY OFFICIAL STORE</span></div></footer>
+<div id="013-orders-layer" aria-hidden="true">
+  <div id="013-orders-panel" role="dialog" aria-modal="true" aria-labelledby="013-orders-title">
+    <button id="013-orders-close" type="button" style="float:left;background:transparent;color:#fff;border:1px solid #555;border-radius:4px;padding:5px 10px;cursor:pointer;font:inherit">بستن ×</button>
+    <h2 id="013-orders-title">سفارشات من</h2>
+    <p style="color:#999;font-size:12px;margin-top:-8px">سفارش‌های ثبت‌شده روی همین مرورگر نمایش داده می‌شوند.</p>
+    <div id="013-orders-list"></div>
+  </div>
+</div>
 <div id="013-cart-layer" aria-hidden="true">
   <div id="013-cart-panel" role="dialog" aria-modal="true" aria-labelledby="013-cart-title">
     <button id="013-cart-close" type="button">بستن ×</button>
@@ -319,7 +337,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <button class="btn" type="submit">ساخت پیش‌فاکتور</button>
     </form>
     <div id="013-cart-invoice"></div>
-    <p id="013-cart-note">سبد خرید در همین مرورگر ذخیره می‌شود. پس از ساخت پیش‌فاکتور، سفارش برای مدیر فروشگاه در تلگرام ارسال می‌شود.</p>
+    <div id="013-payment-step" style="display:none;margin-top:16px;padding:16px;border:1px solid #57202a;border-radius:8px;background:#151010">
+      <strong style="display:block;margin-bottom:8px">مرحله پرداخت کارت‌به‌کارت</strong>
+      <p style="margin:4px 0;color:#ccc">شماره کارت: <b dir="ltr">6219-8614-6209-1736</b></p>
+      <p style="margin:4px 0;color:#ccc">به نام: <b>عماد همتی</b></p>
+      <p style="margin:8px 0;color:#aaa;font-size:12px">لطفاً مبلغ فاکتور را واریز کن و سپس گزینه زیر را تأیید کن.</p>
+      <label style="display:flex;align-items:center;gap:9px;margin:12px 0;cursor:pointer"><input id="013-payment-confirm" type="checkbox" style="width:18px;height:18px;accent-color:#e32636"> پرداخت را انجام دادم.</label>
+      <button id="013-send-invoice" class="btn" type="button" disabled style="opacity:.45;cursor:not-allowed">ارسال فاکتور به تلگرام</button>
+    </div>
+    <p id="013-cart-note">سبد خرید در همین مرورگر ذخیره می‌شود.</p>
   </div>
 </div>
 <script>
@@ -391,47 +417,69 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   });
   const ORDER_WORKER_URL='https://weathered-bush-7392.dragoncompany130.workers.dev/';
 
-  $('#013-cart-form').addEventListener('submit',async e=>{
+  const paymentStep=$('#013-payment-step');
+  const paymentConfirm=$('#013-payment-confirm');
+  const sendInvoiceButton=$('#013-send-invoice');
+  let pendingOrder=null;
+  const ordersLayer=$('#013-orders-layer'), ordersList=$('#013-orders-list');
+  let orderHistory=[];
+  try{orderHistory=JSON.parse(localStorage.getItem('013family_orders')||'[]');if(!Array.isArray(orderHistory))orderHistory=[];}catch(e){orderHistory=[];}
+  const saveOrders=()=>{try{localStorage.setItem('013family_orders',JSON.stringify(orderHistory));}catch(e){alert('ذخیره سفارش در این مرورگر ممکن نشد.');}};
+  function renderOrders(){
+    if(!orderHistory.length){ordersList.innerHTML='<p style="color:#aaa;padding:18px 0">هنوز سفارشی ثبت نکرده‌ای.</p>';return;}
+    ordersList.innerHTML=[...orderHistory].reverse().map(o=>`<article class="013-order-card"><strong>سفارش ${esc(o.id)}</strong><p><small>${esc(o.date)}</small></p><p>${o.items.map(x=>`${esc(x.name)}${x.size?' / '+esc(x.size):''} × ${x.quantity}`).join('<br>')}</p><p><b>مبلغ: ${esc(o.total)}</b></p><span class="013-order-status">${esc(o.status||'در انتظار تأیید پرداخت')}</span></article>`).join('');
+  }
+  function openOrders(){renderOrders();ordersLayer.classList.add('open');ordersLayer.setAttribute('aria-hidden','false');}
+  function closeOrders(){ordersLayer.classList.remove('open');ordersLayer.setAttribute('aria-hidden','true');}
+  $('#013-orders-open').addEventListener('click',openOrders);
+  $('#013-orders-close').addEventListener('click',closeOrders);
+  ordersLayer.addEventListener('click',e=>{if(e.target===ordersLayer)closeOrders();});
+  $('#013-cart-form').addEventListener('submit',e=>{
     e.preventDefault();
     if(!cart.length){alert('سبد خرید خالی است.');return;}
     const form=e.currentTarget;
     if(!form.reportValidity())return;
     const f=new FormData(form);
     const lines=cart.map(x=>`• ${x.name}${x.size?' / '+x.size:''} × ${x.qty} = ${money(x.price*x.qty)}`);
-    const invoice=`پیش‌فاکتور 013FAMILY\\nنام: ${f.get('customer')}\\nتلفن: ${f.get('phone')}\\nآدرس: ${f.get('address')}\\n\\n${lines.join('\\n')}\\n\\nجمع کل: ${money(total())}`;
+    const invoice=`پیش‌فاکتور 013FAMILY\nنام: ${f.get('customer')}\nتلفن: ${f.get('phone')}\nآدرس: ${f.get('address')}\n\n${lines.join('\n')}\n\nجمع کل: ${money(total())}`;
+    pendingOrder={name:f.get('customer'),phone:f.get('phone'),address:f.get('address'),items:cart.map(x=>({name:x.name,size:x.size||'',quantity:x.qty,price:money(x.price)})),total:money(total())};
     const box=$('#013-cart-invoice');
-    const note=$('#013-cart-note');
-    const submitButton=form.querySelector('button[type="submit"]');
-    const originalButtonText=submitButton.textContent;
     box.textContent=invoice;
     box.style.display='block';
-    submitButton.disabled=true;
-    submitButton.textContent='در حال ارسال سفارش...';
-    note.textContent='در حال ارسال سفارش به تلگرام...';
+    paymentStep.style.display='block';
+    paymentConfirm.checked=false;
+    sendInvoiceButton.disabled=true;
+    sendInvoiceButton.style.opacity='.45';
+    sendInvoiceButton.style.cursor='not-allowed';
+    $('#013-cart-note').textContent='پس از واریز مبلغ، گزینه «پرداخت را انجام دادم» را فعال کن تا دکمه ارسال فاکتور باز شود.';
+    paymentStep.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  paymentConfirm.addEventListener('change',()=>{
+    sendInvoiceButton.disabled=!paymentConfirm.checked;
+    sendInvoiceButton.style.opacity=paymentConfirm.checked?'1':'.45';
+    sendInvoiceButton.style.cursor=paymentConfirm.checked?'pointer':'not-allowed';
+  });
+  sendInvoiceButton.addEventListener('click',async()=>{
+    if(!pendingOrder||!paymentConfirm.checked)return;
+    sendInvoiceButton.disabled=true;
+    sendInvoiceButton.textContent='در حال ارسال سفارش...';
+    $('#013-cart-note').textContent='در حال ارسال سفارش به تلگرام...';
     try{
       const response=await fetch(ORDER_WORKER_URL,{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({
-          name:f.get('customer'),
-          phone:f.get('phone'),
-          address:f.get('address'),
-          items:cart.map(x=>({name:x.name,size:x.size||'',quantity:x.qty,price:money(x.price)})),
-          total:money(total()),
-          note:''
-        })
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...pendingOrder,note:'مشتری تأیید کرده که مبلغ را کارت‌به‌کارت کرده است.'})
       });
       const result=await response.json();
       if(!response.ok||!result.success)throw new Error('ارسال سفارش ناموفق بود');
-      box.textContent=invoice+'\\n\\n✓ سفارش با موفقیت به تلگرام فروشگاه ارسال شد.';
-      note.textContent='سفارش شما با موفقیت برای مدیر فروشگاه ارسال شد.';
+      const savedOrder={...pendingOrder,id:Date.now().toString().slice(-8),date:new Date().toLocaleString('fa-IR'),status:'در انتظار تأیید پرداخت'};
+      orderHistory.push(savedOrder);saveOrders();
+      $('#013-cart-invoice').textContent+='\n\n✓ سفارش با موفقیت به تلگرام فروشگاه ارسال شد.';
+      $('#013-cart-note').textContent='سفارش شما با موفقیت برای مدیر فروشگاه ارسال شد.';
+      sendInvoiceButton.textContent='فاکتور ارسال شد ✓';
     }catch(error){
-      box.textContent=invoice+'\\n\\nارسال به تلگرام انجام نشد. لطفاً دوباره تلاش کنید.';
-      note.textContent='ارسال سفارش ناموفق بود؛ اطلاعات سبد خرید شما حذف نشده است.';
-      alert('ارسال سفارش به تلگرام انجام نشد. اتصال اینترنت و تنظیمات Worker را بررسی کنید و دوباره تلاش کنید.');
-    }finally{
-      submitButton.disabled=false;
-      submitButton.textContent=originalButtonText;
+      $('#013-cart-note').textContent='ارسال سفارش ناموفق بود؛ اطلاعات سبد خرید شما حذف نشده است. دوباره تلاش کن.';
+      sendInvoiceButton.disabled=false;
+      sendInvoiceButton.textContent='ارسال دوباره فاکتور به تلگرام';
+      alert('ارسال سفارش به تلگرام انجام نشد. اتصال اینترنت و تنظیمات Worker را بررسی کن و دوباره تلاش کن.');
     }
   });
   render();
