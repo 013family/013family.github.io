@@ -1,5 +1,6 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,12 +46,37 @@ height:auto!important;
 object-fit:contain;
 display:block;
 }
+
+/* 013FAMILY dragon background: separate decorative layer, does not affect layout */
+body{position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url('dragon-background.png') center center/cover no-repeat;opacity:.13}
+#013-cart-open{font-family:inherit;white-space:nowrap;cursor:pointer;padding:9px 14px;font-size:13px;border-radius:4px;background:var(--red);color:#fff;border:1px solid var(--red);font-weight:800}
+#013-cart-count{display:inline-grid;place-items:center;min-width:21px;height:21px;margin-right:5px;padding:0 5px;border-radius:20px;background:#090909;color:#fff;font-size:11px}
+.product-info .013-size-select{width:100%;margin:0 0 10px;padding:9px;background:#090909;color:#fff;border:1px solid #444;border-radius:4px;font:inherit}
+.product-info button.btn{font-family:inherit;color:#fff;cursor:pointer}
+#013-cart-layer{position:fixed;inset:0;z-index:1000;background:#000c;display:none;align-items:center;justify-content:center;padding:16px}
+#013-cart-layer.open{display:flex}
+#013-cart-panel{width:min(620px,100%);max-height:90vh;overflow:auto;background:#111;border:1px solid #57202a;border-radius:8px;padding:22px;box-shadow:0 20px 70px #000b}
+#013-cart-panel h2{margin:0 0 16px;font-size:25px}
+#013-cart-close{float:left;background:transparent;color:#fff;border:1px solid #555;border-radius:4px;padding:5px 10px;cursor:pointer;font:inherit}
+.013-cart-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #333}
+.013-cart-row small{display:block;color:#aaa}
+.013-cart-row button{background:#252525;color:#fff;border:1px solid #555;border-radius:4px;padding:4px 9px;cursor:pointer}
+#013-cart-empty{color:#aaa;padding:18px 0}
+#013-cart-total{font-size:19px;font-weight:900;color:#fff;text-align:left;margin:18px 0}
+#013-cart-form{display:grid;gap:10px;margin-top:20px}
+#013-cart-form input,#013-cart-form textarea{width:100%;padding:11px;background:#090909;color:#fff;border:1px solid #444;border-radius:4px;font:inherit}
+#013-cart-form textarea{min-height:75px;resize:vertical}
+#013-cart-invoice{display:none;margin-top:18px;padding:15px;border:1px dashed #8d303b;background:#191010;white-space:pre-wrap;line-height:2}
+#013-cart-note{color:#999;font-size:12px;margin-top:12px}
+@media(max-width:600px){#013-cart-open{font-size:11px;padding:8px 9px}.nav{gap:8px}.013-cart-row{grid-template-columns:1fr auto}.013-cart-row>strong{grid-column:1/-1}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="#home"><img src="logo.webp" alt="013" style="height:55px;width:auto;display:block;"></a><button class="menu" onclick="document.querySelector('nav').classList.toggle('open')">منو ☰</button><nav>
 <a href="#music">موزیک</a><a href="#shop">فروشگاه</a><a href="#news">اخبار</a><a href="#about">درباره ما</a><a href="#contact">ارتباط</a>
-</nav></div></header>
+</nav><button id="013-cart-open" type="button">سبد خرید <span id="013-cart-count">0</span></button></div></header>
 <main>
 <div class="hero" id="home"><div class="wrap hero-inner"><div class="eyebrow">OFFICIAL WEBSITE</div><h1>013FAMILY</h1><p>خانه رسمی 013؛ موسیقی، خبرهای تازه و مرچ اختصاصی. وارد دنیای ما شو.</p><div class="actions"><a class="btn" href="#music">شنیدن آلبوم</a><a class="btn outline" href="#shop">ورود به فروشگاه</a><a class="btn outline" href="#support">حمایت از 013</a></div></div></div>
 <section id="music"><div class="wrap"><div class="section-head"><div><div class="kicker">MUSIC / RELEASES</div><h2>موزیک و آلبوم‌ها</h2></div><p>انتشارها و پروژه‌های 013</p></div>
@@ -72,7 +98,7 @@ display:block;
 <p>تی‌شرت رسمی 013FAMILY</p>
 <p><strong>قیمت:</strong> ۲,۵۰۰,۰۰۰ تومان</p>
 <p><strong>سایزها:</strong> XL، 2XL، 3XL</p>
-<a class="btn" href="#contact">سفارش محصول</a>
+<button class="btn" type="button" data-013-add>افزودن به سبد</button>
 </div>
 </div>
 <div class="product">
@@ -84,7 +110,7 @@ display:block;
     <h3>013 لیوان</h3>
     <p>لیوان مشکی اختصاصی 013FAMILY</p>
     <p><strong>قیمت:</strong> ۵۰۰,۰۰۰ تومان</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div>
   <div class="product">
@@ -95,7 +121,7 @@ display:block;
     <h3>هودی 013 FAMILY</h3>
     <p>هودی مشکی اورسایز با طرح اختصاصی 013 FAMILY</p><p><strong>قیمت:</strong> ۵,۰۰۰,۰۰۰ تومان</p>
 <p><strong>سایزها:</strong> XL، 2XL، 3XL</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div>
   <div class="product">
@@ -106,7 +132,7 @@ display:block;
 <h3>کلاه بافتنی 013</h3>
 <p>کلاه زمستونی مشکی 013</p>
 <p><strong>قیمت:</strong> ۵۰۰,۰۰۰ تومان</p>
-<a class="btn" href="#contact">سفارش محصول</a>
+<button class="btn" type="button" data-013-add>افزودن به سبد</button>
 </div>
 </div>
  <div class="product">
@@ -119,7 +145,7 @@ display:block;
     <p>هودی مشکی با طرح خوشنویسی 013</p>
     <p><strong>قیمت:</strong> ۵,۰۰۰,۰۰۰ تومان</p>
     <p><strong>سایزها:</strong> XL، 2XL، 3XL</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div> 
   
@@ -133,7 +159,7 @@ display:block;
     <p>تی‌شرت مشکی با طرح خوشنویسی 013</p>
     <p><strong>قیمت:</strong> ۲,۳۰۰,۰۰۰ تومان</p>
     <p><strong>سایزها:</strong> XL، 2XL، 3XL</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div>
 
@@ -146,7 +172,7 @@ display:block;
 <p>هودی مشکی بیسیک 013 FAMILY</p>
 <p><strong>قیمت:</strong> ۵,۰۰۰,۰۰۰ تومان</p>
 <p><strong>سایزها:</strong> XL، 2XL، 3XL</p>
-<a class="btn" href="#contact">سفارش محصول</a>
+<button class="btn" type="button" data-013-add>افزودن به سبد</button>
 </div>
 </div>
   <div class="product">
@@ -158,7 +184,7 @@ display:block;
 <p>تی‌شرت مشکی بیسیک 013 FAMILY</p>
 <p><strong>قیمت:</strong> ۲,۳۰۰,۰۰۰ تومان</p>
 <p><strong>سایزها:</strong> XL، 2XL، 3XL</p>
-<a class="btn" href="#contact">سفارش محصول</a>
+<button class="btn" type="button" data-013-add>افزودن به سبد</button>
 </div>
 </div>
   <div class="product">
@@ -170,7 +196,7 @@ display:block;
     <h3>013 FAMILY CARD SKIN</h3>
     <p>اسکین اختصاصی کارت بانکی 013 با طرح اژدها</p>
     <p><strong>قیمت:</strong> ۲۵۰,۰۰۰ تومان</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div>
 <div class="product">
@@ -181,7 +207,7 @@ display:block;
     <h3>013 FAMILY CAP</h3>
     <p>کلاه کپ مشکی با لوگوی اختصاصی 013 و طرح اژدها</p>
     <p><strong>قیمت:</strong> ۸۵۰,۰۰۰ تومان</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div>
   <div class="product">
@@ -192,7 +218,7 @@ display:block;
     <h3>013 FAMILY OVERSIZED SNAPBACK</h3>
     <p>کلاه کپ مشکی لبه‌تخت با گلدوزی 013 و طرح اژدها</p>
     <p><strong>قیمت:</strong> ۲,۰۰۰,۰۰۰ تومان</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div>
   <div class="product">
@@ -203,7 +229,7 @@ display:block;
     <h3>013 FAMILY ZIPPO LIGHTER</h3>
     <p>فندک طرح زیپو مشکی با لوگوی اختصاصی 013FAMILY</p>
     <p><strong>قیمت:</strong> ۱,۲۰۰,۰۰۰ تومان</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div>
   <div class="product">
@@ -214,7 +240,7 @@ display:block;
     <h3>013 FAMILY BACKPACK</h3>
     <p>کوله‌پشتی مشکی با لوگوی اختصاصی 013FAMILY</p>
     <p><strong>قیمت:</strong> ۱,۸۵۰,۰۰۰ تومان</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div>
  <div class="product">
@@ -225,7 +251,7 @@ display:block;
     <h3>013 FAMILY CREWNECK</h3>
     <p>دورس مشکی آستین‌بلند یقه‌گرد بدون کلاه با طرح اختصاصی اژدهای 013FAMILY</p>
     <p><strong>قیمت:</strong> ۳,۵۰۰,۰۰۰ تومان</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div> 
   <div class="product">
@@ -236,7 +262,7 @@ display:block;
     <h3>013 FAMILY MINIMAL CREWNECK</h3>
     <p>دورس مشکی آستین‌بلند یقه‌گرد با لوگوی سفید مینیمال 013</p>
     <p><strong>قیمت:</strong> ۳,۱۰۰,۰۰۰ تومان</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div>
   <div class="product">
@@ -247,7 +273,7 @@ display:block;
     <h3>013 FAMILY BASIC CREWNECK</h3>
     <p>دورس مشکی آستین‌بلند یقه‌گرد با نوشته سفید 013 FAMILY</p>
     <p><strong>قیمت:</strong> ۳,۱۰۰,۰۰۰ تومان</p>
-    <a class="btn" href="#contact">سفارش محصول</a>
+    <button class="btn" type="button" data-013-add>افزودن به سبد</button>
   </div>
 </div>
 </div><p style="color:#888;font-size:12px;margin-top:18px">عکس واقعی محصولات، قیمت‌ها، رنگ‌ها و سایزبندی پس از دریافت اطلاعات شما جایگزین می‌شوند.</p></div></section>
@@ -264,4 +290,78 @@ display:block;
  <div style="text-align:center;padding:22px;color:#888;font-size:12px;border-top:1px solid #292929;">
   Designed & Developed by <span style="color:#e32636;font-weight:800;">CN DRAGON</span>
 </div> 
+
+<div id="013-cart-layer" aria-hidden="true">
+  <div id="013-cart-panel" role="dialog" aria-modal="true" aria-labelledby="013-cart-title">
+    <button id="013-cart-close" type="button">بستن ×</button>
+    <h2 id="013-cart-title">سبد خرید 013</h2>
+    <div id="013-cart-items"></div>
+    <div id="013-cart-total">جمع کل: ۰ تومان</div>
+    <form id="013-cart-form">
+      <strong>مشخصات خریدار</strong>
+      <input name="customer" placeholder="نام و نام خانوادگی" required>
+      <input name="phone" placeholder="شماره تماس" inputmode="tel" required>
+      <textarea name="address" placeholder="آدرس کامل برای ارسال" required></textarea>
+      <button class="btn" type="submit">ساخت پیش‌فاکتور</button>
+    </form>
+    <div id="013-cart-invoice"></div>
+    <p id="013-cart-note">فعلاً سبد خرید در همین مرورگر ذخیره می‌شود. ارسال سفارش به تلگرام را در مرحله بعد وصل می‌کنیم؛ این پیش‌فاکتور هنوز برای مدیر فروشگاه ارسال نمی‌شود.</p>
+  </div>
+</div>
+<script>
+(()=>{
+  const $=s=>document.querySelector(s);
+  const layer=$('#013-cart-layer'), itemsBox=$('#013-cart-items'), countBox=$('#013-cart-count'), totalBox=$('#013-cart-total');
+  const digits=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const money=n=>Number(n||0).toLocaleString('fa-IR')+' تومان';
+  let cart=[];
+  try{cart=JSON.parse(localStorage.getItem('013family_cart')||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
+  const save=()=>{try{localStorage.setItem('013family_cart',JSON.stringify(cart));}catch(e){}}
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const total=()=>cart.reduce((a,x)=>a+x.price*x.qty,0);
+  function render(){
+    countBox.textContent=cart.reduce((a,x)=>a+x.qty,0).toLocaleString('fa-IR');
+    if(!cart.length){itemsBox.innerHTML='<div id="013-cart-empty">سبد خریدت هنوز خالیه.</div>';}
+    else itemsBox.innerHTML=cart.map((x,i)=>`<div class="013-cart-row"><div>${esc(x.name)}<small>${x.size?'سایز: '+esc(x.size)+' · ':''}${money(x.price)}</small></div><div><button type="button" data-dec="${i}">−</button> ${x.qty} <button type="button" data-inc="${i}">+</button></div><strong>${money(x.price*x.qty)}</strong><button type="button" data-del="${i}">حذف</button></div>`).join('');
+    totalBox.textContent='جمع کل: '+money(total());
+  }
+  function open(){layer.classList.add('open');layer.setAttribute('aria-hidden','false');render();}
+  function close(){layer.classList.remove('open');layer.setAttribute('aria-hidden','true');}
+  $('#013-cart-open').addEventListener('click',open);$('#013-cart-close').addEventListener('click',close);
+  layer.addEventListener('click',e=>{if(e.target===layer)close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  document.querySelectorAll('.product').forEach((card,index)=>{
+    const info=card.querySelector('.product-info');if(!info)return;
+    const name=info.querySelector('h3')?.textContent.trim()||'محصول 013';
+    const priceLine=[...info.querySelectorAll('p')].find(p=>p.textContent.includes('قیمت'))?.textContent||'';
+    const price=Number(digits(priceLine).replace(/[^0-9]/g,''));
+    const sizeLine=[...info.querySelectorAll('p')].find(p=>p.textContent.includes('سایزها'));
+    if(sizeLine){const select=document.createElement('select');select.className='013-size-select';select.setAttribute('aria-label','انتخاب سایز '+name);select.innerHTML='<option value="">انتخاب سایز</option><option>XL</option><option>2XL</option><option>3XL</option>';info.querySelector('[data-013-add]')?.before(select);}
+    const btn=info.querySelector('[data-013-add]');if(!btn)return;
+    btn.addEventListener('click',()=>{
+      const size=info.querySelector('.013-size-select')?.value||'';
+      if(sizeLine&&!size){alert('لطفاً سایز محصول را انتخاب کن.');return;}
+      if(!price){alert('قیمت این محصول خوانده نشد.');return;}
+      const key=name+'|'+size;const found=cart.find(x=>x.key===key);
+      if(found)found.qty++;else cart.push({key,name,size,price,qty:1,index});
+      save();render();btn.textContent='اضافه شد ✓';setTimeout(()=>btn.textContent='افزودن به سبد',1100);
+    });
+  });
+  itemsBox.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.inc!==undefined)cart[+b.dataset.inc].qty++;
+    if(b.dataset.dec!==undefined){const x=cart[+b.dataset.dec];x.qty--;if(x.qty<=0)cart.splice(+b.dataset.dec,1);}
+    if(b.dataset.del!==undefined)cart.splice(+b.dataset.del,1);
+    save();render();
+  });
+  $('#013-cart-form').addEventListener('submit',e=>{
+    e.preventDefault();if(!cart.length){alert('سبد خرید خالی است.');return;}
+    const f=new FormData(e.currentTarget);const lines=cart.map(x=>`• ${x.name}${x.size?' / '+x.size:''} × ${x.qty} = ${money(x.price*x.qty)}`);
+    const invoice=`پیش‌فاکتور 013FAMILY\nنام: ${f.get('customer')}\nتلفن: ${f.get('phone')}\nآدرس: ${f.get('address')}\n\n${lines.join('\n')}\n\nجمع کل: ${money(total())}\n\nاین پیش‌فاکتور است و سفارش هنوز برای فروشگاه ارسال نشده است.`;
+    const box=$('#013-cart-invoice');box.textContent=invoice;box.style.display='block';
+  });
+  render();
+})();
+</script>
+
 </body></html>
