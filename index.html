@@ -310,7 +310,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 </div>
 <script>
 (()=>{
-  const $=s=>document.querySelector(s);
+  const $=s=>s.startsWith('#')?document.getElementById(s.slice(1)):document.querySelector(s);
   const layer=$('#013-cart-layer'), itemsBox=$('#013-cart-items'), countBox=$('#013-cart-count'), totalBox=$('#013-cart-total');
   const digits=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
   const money=n=>Number(n||0).toLocaleString('fa-IR')+' تومان';
