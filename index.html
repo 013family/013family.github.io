@@ -502,7 +502,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <script>
 (()=>{
  const audio=document.getElementById('013-audio');
- const list=[...document.querySelectorAll('#013-playlist li')];
+ const list=[...document.getElementById('013-playlist').querySelectorAll('li')];
  const title=document.getElementById('013-track-title');
  const artist=document.getElementById('013-track-artist');
  const play=document.getElementById('013-play');
